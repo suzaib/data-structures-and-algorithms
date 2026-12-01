@@ -705,6 +705,78 @@ int minCapacityToDeliverInDDays(vector<int> arr,int D){
 }
 //Time Complexity will be O(n)+O(n)+O(log2 N)*O(n);
 
+
+//Maximum Count of Positive Integer and Negative Integer (Leetcode 2529)
+//Given an array sorted in non-decreasing order, return the maximum between the number of positive integers and the number of negative integers.
+
+//Brute Force
+//Just go through using a single loop
+int maxCnt_brute(vector<int> &arr){
+    int cntPos=0;
+    int cntNeg=0;
+    for(int x:arr){
+        if(x<0) cntNeg++;
+        else if(x>0) cntPos++;
+    }
+    return max(cntNeg,cntPos):
+}
+//Time Complexity will be O(N)
+//Space Complextiy will be O(1)
+
+//Better Method
+//Using binary search twice
+int maxCnt_better(vector<int>& arr){
+    int n=arr.size();
+    int cntNeg=0;
+    int cntPos=0;
+    int low=0;
+    int high=n-1;
+
+    while(low<=high){
+        int mid=low+(high-low)/2;
+        if(arr[mid]>=0) high=mid-1;
+        else low=mid+1;
+    }
+    cntNeg=low;
+
+    low=0;
+    high=n-1;
+    while(low<=high){
+        int mid=low+(high-low)/2;
+        if(arr[mid]<=0) low=mid+1;
+        else high=mid-1;
+    }
+
+    cntPos=n-high-1;
+    return max(cntPos,cntNeg);
+}
+//Two binary search loops means 2*log(N)
+//No extra space is used
+//Time Complexity will be O(2*log(N))
+//Space Complexty will be O(1)
+
+//Optimal Method
+//We use the concept of applying binary search on answers
+int maxCnt(vector<int> &arr){
+    int n=arr.size();
+
+    if(arr[0]>0 || arr[n-1]<0) return n;
+    int low=1;
+    int high=n;
+    while(low<=high){
+        int mid=low+(high-low)/2;
+        if(arr[mid-1]<0 || arr[n-mid]>0) low=mid+1;
+        else high=mid-1;
+    }
+    return high;
+}
+//Only one single pass of binary search
+//No extra space needed
+//Time Complexity will be O(log(N))
+//Space Complexity will be O(1)
+
+
+
 //Kth missing number 
 int KthMissingNumber_brute(vector<int> arr,int K){
     int n=arr.size();
